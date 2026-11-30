@@ -1,0 +1,73 @@
+demarrage Sat Sep  1 15:56:56 IST 2018 noyau 4.4.22
+lance par: ./start
+--- pilotes avant chargement ---
+usbserial            /dev/ttyUSB   188 0-511 serial
+option1
+charge: usbserial (modprobe)
+charge: uinput (modprobe)
+uinput: OK
+--- pilotes apres chargement ---
+option1
+ESP32 (CP2102) detecte en USB : acces direct par le demon
+/dev/bus/usb/001/001
+/dev/bus/usb/001/002
+/dev/bus/usb/002/001
+/dev/bus/usb/002/004
+/dev/bus/usb/002/005
+--- messages USB du noyau ---
+[    3.942670] -(0)[87:kworker/0:1][MUSBFSH] musbfsh_port_reset 261: reset=1 power=0x70
+[    4.001592] -(0)[87:kworker/0:1][MUSBFSH] musbfsh_port_reset 261: reset=0 power=0x78
+[    4.001639] -(0)[87:kworker/0:1][MUSBFSH] musbfsh_hub_control 565: port status 00120503,devctl=0x5d
+[    4.061727] .(0)[87:kworker/0:1][MUSBFSH] musbfsh_h_disable 2563: musbfsh_h_disable++: ep: 0x0
+[    4.061776] -(0)[87:kworker/0:1]MTK_ICUSB [DBG], <musbfsh_h_disable(), 2568> qh == NULL
+[    4.061815] .(0)[87:kworker/0:1][MUSBFSH] musbfsh_h_disable 2563: musbfsh_h_disable++: ep: 0x0
+[    4.061857] -(0)[87:kworker/0:1]MTK_ICUSB [DBG], <musbfsh_h_disable(), 2568> qh == NULL
+[    4.092172] .(0)[87:kworker/0:1]hub 2-1:1.0: USB hub found
+[    4.092974] .(0)[87:kworker/0:1][MUSBFSH] musbfsh_h_disable 2563: musbfsh_h_disable++: ep: 0x81
+[    4.093022] -(0)[87:kworker/0:1]MTK_ICUSB [DBG], <musbfsh_h_disable(), 2568> qh == NULL
+[    4.093808] -(0)[87:kworker/0:1][MUSBFSH] musbfsh_hub_control 565: port status 00020503,devctl=0x5d
+[    4.371578] .(0)[303:kworker/0:4]usb 2-1.2: new high-speed USB device number 5 using musbfsh-hdrc
+[    4.481609] .(0)[87:kworker/0:1]usb 1-1: new full-speed USB device number 2 using musb-hdrc
+[    4.499151] .(0)[303:kworker/0:4][MUSBFSH] musbfsh_h_disable 2563: musbfsh_h_disable++: ep: 0x0
+[    4.499195] -(0)[303:kworker/0:4]MTK_ICUSB [DBG], <musbfsh_h_disable(), 2568> qh == NULL
+[    4.499226] .(0)[303:kworker/0:4][MUSBFSH] musbfsh_h_disable 2563: musbfsh_h_disable++: ep: 0x0
+[    4.499257] -(0)[303:kworker/0:4]MTK_ICUSB [DBG], <musbfsh_h_disable(), 2568> qh == NULL
+[    4.515292] .(0)[303:kworker/0:4]usb-storage 2-1.2:1.0: USB Mass Storage device detected
+[    4.527235] .(0)[303:kworker/0:4]scsi host1: usb-storage 2-1.2:1.0
+[    6.210573] .(1)[507:kworker/u8:9]scsi 1:0:0:0: Direct-Access     Lexar    USB Flash Drive  1100 PQ: 0 ANSI: 4
+--- sortie du demon ---
+[15:56:58] bt_pad_daemon demarre
+[15:56:58] manette virtuelle creee (uinput)
+[15:56:58] connecte : USB direct CP2102 (/dev/bus/usb/001/002, point d'acces 0x82) a 921600 bauds
+[15:56:58] premiere trame valide recue
+--- attente avant lancement AutoBleem ---
+manette virtuelle prete apres 0 s
+--- peripheriques d'entree ---
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/gpio-keys/input/input0
+U: Uniq=
+H: Handlers=kbd event0 gpufreq_ib 
+B: PROP=0
+B: EV=3
+B: KEY=12 4000 0 0 0 0
+
+I: Bus=0003 Vendor=1209 Product=b7ad Version=0001
+N: Name="BT Pad ESP32"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input1
+U: Uniq=
+H: Handlers=js0 event1 gpufreq_ib 
+B: PROP=0
+B: EV=b
+B: KEY=f 0 0 0 0 0 0 0 fdb0000 0 0 0 0 0 0 0 0 0
+B: ABS=30027
+
+total 0
+drwxr-xr-x 2 root root      60 Sep  1 15:56 by-path
+crw-rw---- 1 root input 13, 64 Sep  1 15:56 event0
+crw-rw---- 1 root input 13, 65 Sep  1 15:56 event1
+lrwxrwxrwx 1 root root       3 Sep  1 15:56 joystick0 -> js0
+crw-rw-r-- 1 root input 13,  0 Sep  1 15:56 js0
+crw-rw---- 1 root input 13, 63 Sep  1 15:56 mice

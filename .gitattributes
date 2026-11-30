@@ -1,0 +1,11 @@
+# L'installateur doit garder ses fins de ligne Windows (CRLF)
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+# Scripts shell exécutés par la console : fins de ligne Unix (LF)
+*.sh    text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+*.log   text eol=lf
+# Binaires
+binaries/bt_pad_daemon        binary
+*.bin                         binary
