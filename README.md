@@ -1,4 +1,4 @@
-# v0.1-beta psc-bt-pad  — Manettes Bluetooth sur PlayStation Classic (AutoBleem)
+#  psc-bt-pad  — v0.1-beta Manettes Bluetooth sur PlayStation Classic (AutoBleem)
 
 > **English summary** — Use modern Bluetooth controllers (tested with an Xbox Series X controller) on a PlayStation Classic running AutoBleem. An ESP32 running Bluepad32 receives the controller over Bluetooth and streams its state over USB to a small daemon on the console, which exposes it as a virtual gamepad (`uinput`). A one-click Windows installer flashes the ESP32, sets up the USB drive and registers the gamepad in AutoBleem's controller database.
 
