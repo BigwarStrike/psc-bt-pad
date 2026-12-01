@@ -2,7 +2,7 @@
 
 > **English summary** — Use modern Bluetooth controllers (tested with an Xbox Series X controller) on a PlayStation Classic running AutoBleem. An ESP32 running Bluepad32 receives the controller over Bluetooth and streams its state over USB to a small daemon on the console, which exposes it as a virtual gamepad (`uinput`). A one-click Windows installer flashes the ESP32, sets up the USB drive and registers the gamepad in AutoBleem's controller database.
 
-Ce projet permet d'utiliser une manette Bluetooth récente sur une PlayStation Classic équipée d'AutoBleem, sans modifier la console : tout est installé sur la clé USB AutoBleem et sur un ESP32.
+Ce projet permet d'utiliser une manette Bluetooth récente sur une PlayStation Classic équipée d'AutoBleem, sans modifier la console : tout est installé sur la clé USB AutoBleem et sur un ESP32. L'installation est 100% automatique en connectant sa clef usb et son esp32 sur son PC.
 
 ## Fonctionnement
 
